@@ -1,16 +1,20 @@
 package co.edu.uptc.view.menus;
 
-import co.edu.uptc.view.i18n.Messages;
+import co.edu.uptc.presenter.Presenter;
 import co.edu.uptc.view.View;
 import co.edu.uptc.view.Constants;
+import co.edu.uptc.view.i18n.Messages;
 
 public class MainMenu {
 
     private final View view = new View();
+    private final Presenter presenter;
+
+    public MainMenu(Presenter presenter) {
+        this.presenter = presenter;
+    }
 
     public void start() {
-        view.showLanguageSelector();
-
         int option;
         do {
             showMenu();
@@ -33,9 +37,9 @@ public class MainMenu {
 
     private void processOption(int option) {
         switch (option) {
-            case 1 -> new SubMenuPerson(view).start();
-            case 2 -> new SubMenuProduct(view).start();
-            case 3 -> new SubMenuAccounting(view).start();
+            case 1 -> new SubMenuPerson(view, presenter).start();
+            case 2 -> new SubMenuProduct(view, presenter).start();
+            case 3 -> new SubMenuAccounting(view, presenter).start();
             case 0 -> {}
             default -> view.showError(Messages.get("app.option.invalid"));
         }

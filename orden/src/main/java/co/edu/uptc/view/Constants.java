@@ -29,15 +29,20 @@ public class Constants {
     public static final String LINE           = "══════════════════════════════════════════════════";
     public static final String LINE_THIN      = "──────────────────────────────────────────────────";
 
-public static final String ICON_PERSON   = "[P]";
-public static final String ICON_PRODUCT  = "[R]";
-public static final String ICON_ACCOUNT  = "[C]";
-public static final String ICON_ADD      = "+";
-public static final String ICON_LIST     = "=";
-public static final String ICON_EXPORT   = ">";
-public static final String ICON_BACK     = "<";
-public static final String ICON_EXIT     = "x";
-public static final String ICON_OK       = "OK ";
-public static final String ICON_FAIL     = "!! ";
-public static final String ICON_LANG     = "[L]";
+    public static final String ICON_PERSON   = "[P]";
+    public static final String ICON_PRODUCT  = "[R]";
+    public static final String ICON_ACCOUNT  = "[C]";
+    public static final String ICON_ADD      = "+";
+    public static final String ICON_LIST     = "=";
+    public static final String ICON_EXPORT   = ">";
+    public static final String ICON_BACK     = "<";
+    public static final String ICON_EXIT     = "x";
+    public static final String ICON_OK       = "OK ";
+    public static final String ICON_FAIL     = "!! ";
+    public static final String ICON_LANG     = "[L]";
+
+    public static final int NAME_MIN_LENGTH = 2;
+    public static final int NAME_MAX_LENGTH = 30;
+
+    public static final double MAX_PRICE = 9_999_999.99;
 }

@@ -10,5 +10,5 @@ public class Product {
     private float id;
     private String description;
     private double price;
-    private String measurementUnit;
+    private MeasurementUnit measurementUnit;
 }

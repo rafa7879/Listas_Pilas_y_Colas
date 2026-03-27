@@ -1,23 +1,16 @@
 package co.edu.uptc.view.i18n;
 
+import co.edu.uptc.config.AppConfig;
+import co.edu.uptc.config.AppLogger;
+
 import java.util.Locale;
 import java.util.ResourceBundle;
+import org.apache.logging.log4j.Logger;
 
-/**
- * Acceso a los textos de la app.
- *
- * Los textos están en:
- *   resources/messages_es.properties
- *   resources/messages_en.properties
- *   resources/messages_fr.properties
- *
- * Uso:
- *   Messages.get("person.added")
- *   Messages.setLanguage(Language.ENGLISH)
- */
 public class Messages {
 
-    private static ResourceBundle bundle = load(Language.SPANISH);
+    private static ResourceBundle bundle = load(resolveLanguage());
+    private static final Logger logger = AppLogger.get(Messages.class);
 
     private Messages() {}
 
@@ -29,16 +22,26 @@ public class Messages {
         return bundle.getString(key);
     }
 
+    private static Language resolveLanguage() {
+        String lang = AppConfig.getString("app.language", "SPANISH");
+        try {
+            return Language.valueOf(lang.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return Language.SPANISH;
+        }
+    }
+
     private static ResourceBundle load(Language language) {
         String suffix = switch (language) {
-            case SPANISH -> "es";
-            case ENGLISH -> "en";
-            case FRENCH  -> "fr";
+            case SPANISH    -> "es";
+            case ENGLISH    -> "en";
+            case PORTUGUESE -> "pt";
         };
-
-        // DEBUG - borra esto después
-        System.out.println("Classpath: " + System.getProperty("java.class.path"));
-
-        return ResourceBundle.getBundle("messages_" + suffix, Locale.ROOT);
+        try {
+            return ResourceBundle.getBundle("messages_" + suffix, Locale.ROOT);
+        } catch (Exception e) {
+            logger.error("No se pudo cargar el bundle de mensajes para idioma: {}", language, e);
+            return ResourceBundle.getBundle("messages_es", Locale.ROOT);
+        }
     }
 }

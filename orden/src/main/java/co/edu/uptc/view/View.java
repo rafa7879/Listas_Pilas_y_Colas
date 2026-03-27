@@ -1,15 +1,14 @@
 package co.edu.uptc.view;
 
-import co.edu.uptc.view.i18n.Language;
+import co.edu.uptc.config.AppLogger;
 import co.edu.uptc.view.i18n.Messages;
 
 import java.util.Scanner;
+import org.apache.logging.log4j.Logger;
 
 public class View {
-
+    private static final Logger logger = AppLogger.get(View.class);
     private final Scanner scanner = new Scanner(System.in);
-
-    // ── Impresión ─────────────────────────────────────────────────
 
     public void showMessage(String text) {
         System.out.println(text);
@@ -41,7 +40,6 @@ public class View {
         System.out.println(Constants.COLOR_DIM + Constants.LINE_THIN + Constants.RESET);
     }
 
-    // ── Entrada ───────────────────────────────────────────────────
 
     public String readText(String prompt) {
         System.out.print(Constants.COLOR_PROMPT + prompt + Constants.RESET);
@@ -52,6 +50,7 @@ public class View {
         try {
             return Integer.parseInt(readText(prompt));
         } catch (NumberFormatException e) {
+            logger.warn("Entrada no numérica donde se esperaba entero — valor: '{}'", readText(""));
             showError(Messages.get("error.format"));
             return -1;
         }
@@ -61,6 +60,7 @@ public class View {
         try {
             return Double.parseDouble(readText(prompt).replace(",", "."));
         } catch (NumberFormatException e) {
+            logger.warn("Entrada no numérica donde se esperaba decimal — valor ingresado en prompt: '{}'", prompt);
             showError(Messages.get("error.format"));
             return -1;
         }
@@ -69,31 +69,11 @@ public class View {
     public char readChar(String prompt) {
         String input = readText(prompt);
         if (input.isEmpty()) {
+            logger.warn("Entrada vacía donde se esperaba un carácter — prompt: '{}'", prompt);
             showError(Messages.get("error.blank"));
             return ' ';
         }
         return Character.toUpperCase(input.charAt(0));
     }
 
-    // ── Selector de idioma ────────────────────────────────────────
-
-    public void showLanguageSelector() {
-        System.out.println();
-        System.out.println(Constants.COLOR_BORDER + Constants.LINE + Constants.RESET);
-        System.out.println(Constants.COLOR_TITLE + "   " + Constants.ICON_LANG + "  " + Messages.get("lang.title") + Constants.RESET);
-        System.out.println(Constants.COLOR_BORDER + Constants.LINE + Constants.RESET);
-        showOption(1, "ES", Messages.get("lang.spanish"));
-        showOption(2, "EN", Messages.get("lang.english"));
-        showOption(3, "FR", Messages.get("lang.french"));
-        showSeparator();
-
-        int choice = readInt(Messages.get("app.option.prompt"));
-        switch (choice) {
-            case 1 -> Messages.setLanguage(Language.SPANISH);
-            case 2 -> Messages.setLanguage(Language.ENGLISH);
-            case 3 -> Messages.setLanguage(Language.FRENCH);
-            default -> Messages.setLanguage(Language.SPANISH);
-        }
-        System.out.println();
-    }
 }

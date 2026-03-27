@@ -1,0 +1,8 @@
+2026-03-25 15:00:35 | WARN  | edu.uptc.Main | Main | ==== TEST LOG FUNCIONANDO ====
+2026-03-25 15:00:52 | WARN  | uptc.view.View | View | Entrada vacía donde se esperaba un carácter — prompt: 'Género (M/F): '
+2026-03-25 15:00:52 | WARN  | uptc.presenter.Presenter | Presenter | ID de persona inválido — valor recibido: -11.0
+2026-03-25 15:02:14 | WARN  | uptc.view.View | View | Entrada no numérica donde se esperaba entero — valor: ''
+2026-03-25 15:02:42 | WARN  | uptc.view.View | View | Entrada vacía donde se esperaba un carácter — prompt: 'Género (M/F): '
+2026-03-25 15:02:43 | WARN  | uptc.presenter.Presenter | Presenter | Nombre inválido — valor: '1' longitud min=2 max=30
+2026-03-25 16:22:42 | WARN  | uptc.presenter.Presenter | Presenter | Intento de listar personas con cola vacía
+2026-03-25 16:23:25 | WARN  | uptc.presenter.Presenter | Presenter | Intento de exportar CSV de personas con cola vacía
